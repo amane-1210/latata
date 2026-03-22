@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mini VRC</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- Networked-Aframe（マルチプレイ） -->
+  <script src="https://unpkg.com/networked-aframe/dist/networked-aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene
+  networked-scene="
+    room: my-room;
+    debug: true;
+    adapter: wseasyrtc;
+  "
+>
+  <!-- プレイヤー -->
+  <a-entity id="player"
+    camera
+    position="0 1.6 0"
+    wasd-controls
+    look-controls
+    networked="template:#avatar-template;attachTemplateToLocal:false;"
+  ></a-entity>
+
+  <!-- アバター -->
+  <template id="avatar-template">
+    <a-box color="#4CC3D9"></a-box>
+  </template>
+
+  <!-- 地面 -->
+  <a-plane rotation="-90 0 0" width="20" height="20" color="#7BC8A4"></a-plane>
+
+  <!-- 空 -->
+  <a-sky color="#ECECEC"></a-sky>
+
+</a-scene>
+</body>
+</html>
